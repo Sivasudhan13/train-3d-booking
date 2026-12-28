@@ -1903,8 +1903,8 @@ export default function PambanScene({
           cam.position.copy(goal);
           at.copy(look);
         } else if (s.step === 'trip') {
-          goal.set(x + 12 * d, 7 * d, 17 * d);
-          look.set(x - 3, 0, 0);
+          goal.set(x + 17 * d, 5.8 * d, 15 * d);
+          look.set(x + 5, 1.4, 0);
         } else if (s.step === 'coach' || s.step === 'ticket') {
           goal.set(cx + 5 * d, 6 * d, 11 * d);
           look.set(cx, 1, 0);
@@ -2030,7 +2030,7 @@ export default function PambanScene({
         animId = requestAnimationFrame(loop);
       };
 
-      cam.position.set(20, 12, 28);
+      cam.position.set(-112 + 18, 6.5, 16);
       sync();
       animId = requestAnimationFrame(loop);
 
