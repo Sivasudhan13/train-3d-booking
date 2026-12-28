@@ -1660,7 +1660,7 @@ export default function PambanScene({
         if (!drag) return;
         const dx = e.clientX - drag[0];
         const dy = e.clientY - drag[1];
-        if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true;
+        if (Math.abs(dx) + Math.abs(dy) > 12) dragged = true;
         if (!dragged || touches.size > 1) return;
         if (indoors()) {
           yaw -= dx * 0.007;
@@ -1772,8 +1772,14 @@ export default function PambanScene({
           }
         }
         if (s.step === 'berth' && !s.toilet) {
-          const h = ray.intersectObjects(berths)[0];
-          if (h) s.onToggleBerth(h.object.userData.n);
+          const h = ray.intersectObjects(berths, true)[0];
+          if (h) {
+            let obj = h.object;
+            while (obj && obj.userData.n === undefined) obj = obj.parent;
+            if (obj && obj.userData.n !== undefined) {
+              s.onToggleBerth(obj.userData.n);
+            }
+          }
         } else if (s.step === 'trip' || s.step === 'coach') {
           const h = ray.intersectObjects(cars.flatMap((c) => c.hit))[0];
           if (h) s.onSelectCoach(h.object.userData.coach);

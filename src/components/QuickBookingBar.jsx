@@ -192,18 +192,33 @@ export default function QuickBookingBar({
             </div>
 
             <div className="quick-seat-footer">
-              <span className="quick-selected-info">
-                {sel.size > 0
-                  ? `Selected: ${[...sel].map((n) => berthLabel(cur, n)).join(', ')} • Total ₹${price}`
-                  : 'Select one or more berths to continue'}
-              </span>
+              <div className="quick-selected-info">
+                {sel.size > 0 ? (
+                  <div className="quick-live-pills">
+                    <span>Live Selected (₹{price}):</span>
+                    {[...sel].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        className="live-seat-pill"
+                        title="Click to remove"
+                        onClick={() => onToggleBerth(n)}
+                      >
+                        {berthLabel(cur, n)} ✕
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <span>Tap any berth in 3D above or here to select</span>
+                )}
+              </div>
               <button
                 type="button"
                 className="quick-get-tickets-btn"
                 disabled={sel.size === 0}
                 onClick={onContinueToTtr}
               >
-                {sel.size > 0 ? `Book Selected ₹${price} →` : 'Select a Berth'}
+                {sel.size > 0 ? `Confirm ₹${price} →` : 'Select a Berth'}
               </button>
             </div>
           </div>

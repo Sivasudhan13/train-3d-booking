@@ -2881,3 +2881,20 @@ input {
     transform: rotate(360deg);
   }
 }
+
+.quick-live-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.live-seat-pill {
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: var(--n-red) !important;
+  color: #ffffff !important;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.74rem !important;
+  border: 0 !important;
+}
